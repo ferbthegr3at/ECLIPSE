@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECLIPSE — Creative Partner for Gaming Creators</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0a0f1a',
+            cyan: { DEFAULT: '#06b6d4', dark: '#0891b2' },
+            orange: { DEFAULT: '#f97316' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cyan: #06b6d4;
+      --orange: #f97316;
+      --bg: #0a0f1a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(6,182,212,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6,182,212,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* Glow orbs */
+    .hero-glow {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(120px);
+    }
+
+    /* Shimmer text */
+    .shimmer {
+      background: linear-gradient(90deg, #e2e8f0 0%, var(--cyan) 40%, #fff 60%, #e2e8f0 100%);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 100% 50%; }
+      100% { background-position: -100% 50%; }
+    }
+
+    /* Status pulse */
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+      50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(10, 15, 26, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(6,182,212,0.12);
+    }
+
+    /* Card hover */
+    .service-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(6,182,212,0.15);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 40px rgba(6,182,212,0.15);
+    }
+
+    /* Marquee */
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Fade-in on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cyan button */
+    .btn-cyan {
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 0.75rem 1.75rem;
+      transition: opacity 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-cyan:hover {
+      opacity: 0.9;
+      box-shadow: 0 0 20px rgba(6,182,212,0.4);
+    }
+
+    /* Ghost button */
+    .btn-ghost {
+      border: 1px solid rgba(6,182,212,0.5);
+      color: var(--cyan);
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 0.75rem 1.75rem;
+      transition: background 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover {
+      background: rgba(6,182,212,0.08);
+      box-shadow: 0 0 16px rgba(6,182,212,0.2);
+    }
+
+    /* Clipper badge */
+    .clipper-badge {
+      background: rgba(249,115,22,0.15);
+      border: 1px solid rgba(249,115,22,0.4);
+      color: var(--orange);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* Testimonial carousel */
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    /* FAQ accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-content.open {
+      max-height: 300px;
+    }
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+    .faq-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    /* Form input */
+    .form-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(6,182,212,0.2);
+      border-radius: 6px;
+      color: #e2e8f0;
+      padding: 0.75rem 1rem;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6,182,212,0.12);
+    }
+    .form-input::placeholder { color: #4b5563; }
+    select.form-input option {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* Step connector line */
+    .step-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(6,182,212,0.4), rgba(6,182,212,0.1));
+    }
+
+    /* Orange accent text */
+    .text-orange { color: var(--orange); }
+    .text-cyan { color: var(--cyan); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(6,182,212,0.3); border-radius: 3px; }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- Fixed grid background -->
+  <div class="grid-bg"></div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav class="glass fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="text-xl font-black tracking-widest text-white font-mono">ECLIPSE</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-cyan transition-colors">Services</a>
+        <a href="#clippers" class="hover:text-cyan transition-colors">Clippers</a>
+        <a href="#process" class="hover:text-cyan transition-colors">Process</a>
+        <a href="#faq" class="hover:text-cyan transition-colors">FAQ</a>
+      </div>
+      <a href="#contact" class="btn-cyan text-sm hidden md:inline-block">Start a Project</a>
+      <!-- Mobile menu toggle -->
+      <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-cyan" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-4 text-sm font-medium text-slate-300">
+      <a href="#services" class="hover:text-cyan transition-colors">Services</a>
+      <a href="#clippers" class="hover:text-cyan transition-colors">Clippers</a>
+      <a href="#process" class="hover:text-cyan transition-colors">Process</a>
+      <a href="#faq" class="hover:text-cyan transition-colors">FAQ</a>
+      <a href="#contact" class="btn-cyan text-center mt-2">Start a Project</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 01 — HERO
+  ═══════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden">
+    <!-- Glow orbs -->
+    <div class="hero-glow w-[600px] h-[600px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="background:radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%);"></div>
+    <div class="hero-glow w-[300px] h-[300px] bottom-0 right-0" style="background:radial-gradient(circle, rgba(249,115,22,0.06) 0%, transparent 70%);"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <!-- Status badge -->
+      <div class="inline-flex items-center gap-2 bg-white/5 border border-green-500/30 rounded-full px-4 py-1.5 text-sm text-green-400 font-medium mb-8">
+        <span class="pulse-dot"></span>
+        Now Accepting New Clients
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-6 leading-none">
+        <span class="shimmer">Your Content,</span><br/>
+        <span class="text-white">Elevated.</span>
+      </h1>
+
+      <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+        We handle the edit. You handle the growth. <span class="text-white font-semibold">ECLIPSE</span> is the all-in-one creative partner built for creators who are serious about their content.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" class="btn-cyan text-base">Start a Project</a>
+        <a href="#services" class="btn-ghost text-base">See Our Work</a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-600 text-xs animate-bounce">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 02 — SOCIAL PROOF & STATS
+  ═══════════════════════════════════════════ -->
+  <section class="py-12 border-y border-white/5 overflow-hidden relative z-10">
+    <!-- Marquee -->
+    <div class="overflow-hidden mb-10">
+      <div class="marquee-track">
+        <!-- Duplicated for seamless loop -->
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">NightOwlClips</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">VaultFPS</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">ZenithGG</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">PixelRiftTV</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">ArcadeHaven</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">StormcastGG</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">NightOwlClips</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">VaultFPS</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">ZenithGG</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">PixelRiftTV</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">ArcadeHaven</span>
+        <span class="text-cyan opacity-40">✦</span>
+        <span class="text-slate-500 font-semibold text-sm tracking-widest uppercase">StormcastGG</span>
+        <span class="text-cyan opacity-40">✦</span>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="max-w-4xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center fade-in">
+      <div>
+        <div class="text-3xl font-black text-white mb-1">100M<span class="text-cyan">+</span></div>
+        <div class="text-slate-500 text-sm">Views Edited</div>
+      </div>
+      <div class="border-x border-white/10">
+        <div class="text-3xl font-black text-white mb-1">500<span class="text-cyan">+</span></div>
+        <div class="text-slate-500 text-sm">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="text-3xl font-black text-white mb-1">48<span class="text-cyan">hr</span></div>
+        <div class="text-slate-500 text-sm">Average Turnaround</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 03 — SERVICES
+  ═══════════════════════════════════════════ -->
+  <section id="services" class="relative z-10 py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-cyan text-sm font-mono font-semibold tracking-widest uppercase mb-3">// What We Do</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">Specialized Services</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="service-card bg-white/[0.03] rounded-xl p-8 fade-in">
+          <div class="w-12 h-12 rounded-lg bg-cyan/10 flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#06b6d4" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Video Editing</h3>
+          <p class="text-slate-400 leading-relaxed text-sm">Long-form YouTube content, stream highlight reels, color grading, sound design, and motion graphics. Built to perform and built to convert.</p>
+          <div class="mt-6 pt-6 border-t border-white/5 flex flex-wrap gap-2">
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">Color Grading</span>
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">Sound Design</span>
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">Motion Graphics</span>
+          </div>
+        </div>
+
+        <!-- Card 2 — Featured -->
+        <div class="service-card bg-white/[0.03] rounded-xl p-8 fade-in relative border-cyan/30" style="border-color:rgba(6,182,212,0.3);">
+          <div class="absolute -top-3 left-6">
+            <span class="clipper-badge">Clipper Squad</span>
+          </div>
+          <div class="w-12 h-12 rounded-lg bg-orange/10 flex items-center justify-center mb-6 mt-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#f97316" stroke-width="2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Clipper Squad</h3>
+          <p class="text-slate-400 leading-relaxed text-sm">A dedicated team that mines your raw stream footage for viral moments — formatted and optimized for TikTok, YouTube Shorts, and Instagram Reels.</p>
+          <div class="mt-6 pt-6 border-t border-white/5 flex flex-wrap gap-2">
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">TikTok</span>
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">Shorts</span>
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">Reels</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card bg-white/[0.03] rounded-xl p-8 fade-in">
+          <div class="w-12 h-12 rounded-lg bg-cyan/10 flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#06b6d4" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Thumbnails & Titles</h3>
+          <p class="text-slate-400 leading-relaxed text-sm">High-CTR thumbnail design and SEO-optimized titles engineered to stop the scroll and get your videos clicked — every single upload.</p>
+          <div class="mt-6 pt-6 border-t border-white/5 flex flex-wrap gap-2">
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">High CTR</span>
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">SEO Titles</span>
+            <span class="text-xs bg-white/5 rounded px-2 py-1 text-slate-400">A/B Testing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 04 — PROCESS
+  ═══════════════════════════════════════════ -->
+  <section id="process" class="relative z-10 py-24 px-6 bg-white/[0.01]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-cyan text-sm font-mono font-semibold tracking-widest uppercase mb-3">// How It Works</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">Simple Process,<br/><span class="text-cyan">Elite Results.</span></h2>
+      </div>
+
+      <!-- Steps -->
+      <div class="flex flex-col md:flex-row items-start gap-0">
+        <!-- Step 1 -->
+        <div class="flex-1 fade-in text-center px-6">
+          <div class="w-12 h-12 rounded-full bg-cyan/10 border border-cyan/30 flex items-center justify-center mx-auto mb-4 font-mono font-bold text-cyan text-sm">01</div>
+          <h3 class="font-bold text-white mb-2">Submit Your Brief</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">5-minute intake form. Tell us about your content, style, and goals.</p>
+        </div>
+
+        <div class="hidden md:flex items-center pt-6"><div class="step-line w-16"></div></div>
+
+        <!-- Step 2 -->
+        <div class="flex-1 fade-in text-center px-6">
+          <div class="w-12 h-12 rounded-full bg-cyan/10 border border-cyan/30 flex items-center justify-center mx-auto mb-4 font-mono font-bold text-cyan text-sm">02</div>
+          <h3 class="font-bold text-white mb-2">We Get to Work</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Assigned to a dedicated editor or clipper team matched to your content style.</p>
+        </div>
+
+        <div class="hidden md:flex items-center pt-6"><div class="step-line w-16"></div></div>
+
+        <!-- Step 3 -->
+        <div class="flex-1 fade-in text-center px-6">
+          <div class="w-12 h-12 rounded-full bg-cyan/10 border border-cyan/30 flex items-center justify-center mx-auto mb-4 font-mono font-bold text-cyan text-sm">03</div>
+          <h3 class="font-bold text-white mb-2">Review & Feedback</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Direct revisions through a shared workspace. Your vision, perfected.</p>
+        </div>
+
+        <div class="hidden md:flex items-center pt-6"><div class="step-line w-16"></div></div>
+
+        <!-- Step 4 -->
+        <div class="flex-1 fade-in text-center px-6">
+          <div class="w-12 h-12 rounded-full bg-orange/10 border border-orange/30 flex items-center justify-center mx-auto mb-4 font-mono font-bold text-orange text-sm">04</div>
+          <h3 class="font-bold text-white mb-2">Receive & Publish</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Final delivery within 48 hours. Ready to post, ready to grow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 05 — TEAM
+  ═══════════════════════════════════════════ -->
+  <section id="clippers" class="relative z-10 py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-cyan text-sm font-mono font-semibold tracking-widest uppercase mb-3">// The Team</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">Real Editors.<br/><span class="shimmer">Real Craft.</span></h2>
+        <p class="text-slate-400 mt-4 max-w-xl mx-auto">Every project is handled by a specialist, not a generalist. Your content deserves someone who lives and breathes your format.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Team member cards -->
+        <div class="service-card bg-white/[0.03] rounded-xl p-6 text-center fade-in group">
+          <div class="w-16 h-16 rounded-full bg-cyan/10 border border-cyan/20 flex items-center justify-center mx-auto mb-4 text-2xl">🎬</div>
+          <div class="font-bold text-white mb-1">Long-Form Editor</div>
+          <span class="text-xs bg-cyan/10 text-cyan px-2 py-1 rounded font-mono">YouTube Specialist</span>
+          <p class="text-slate-500 text-xs mt-3 leading-relaxed">Cinematic pacing, color grading, retention-first cuts.</p>
+        </div>
+
+        <div class="service-card bg-white/[0.03] rounded-xl p-6 text-center fade-in group">
+          <div class="w-16 h-16 rounded-full bg-orange/10 border border-orange/20 flex items-center justify-center mx-auto mb-4 text-2xl">⚡</div>
+          <div class="font-bold text-white mb-1">Shorts Clipper</div>
+          <span class="clipper-badge">Shorts &amp; Reels</span>
+          <p class="text-slate-500 text-xs mt-3 leading-relaxed">Masters of the hook. Every clip engineered to go viral.</p>
+        </div>
+
+        <div class="service-card bg-white/[0.03] rounded-xl p-6 text-center fade-in group">
+          <div class="w-16 h-16 rounded-full bg-cyan/10 border border-cyan/20 flex items-center justify-center mx-auto mb-4 text-2xl">🎨</div>
+          <div class="font-bold text-white mb-1">Thumbnail Designer</div>
+          <span class="text-xs bg-cyan/10 text-cyan px-2 py-1 rounded font-mono">CTR Specialist</span>
+          <p class="text-slate-500 text-xs mt-3 leading-relaxed">Click-driving designs built around your brand identity.</p>
+        </div>
+
+        <div class="service-card bg-white/[0.03] rounded-xl p-6 text-center fade-in group">
+          <div class="w-16 h-16 rounded-full bg-orange/10 border border-orange/20 flex items-center justify-center mx-auto mb-4 text-2xl">📱</div>
+          <div class="font-bold text-white mb-1">TikTok Clipper</div>
+          <span class="clipper-badge">TikTok Native</span>
+          <p class="text-slate-500 text-xs mt-3 leading-relaxed">Platform-native cuts that work with the algorithm, not against it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 06 — TESTIMONIALS
+  ═══════════════════════════════════════════ -->
+  <section class="relative z-10 py-24 px-6 bg-white/[0.01] overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-cyan text-sm font-mono font-semibold tracking-widest uppercase mb-3">// Client Results</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">What Creators Say</h2>
+      </div>
+
+      <div class="relative overflow-hidden">
+        <div class="carousel-track" id="carousel">
+          <!-- Testimonials -->
+          <div class="min-w-full md:min-w-[33.333%] px-3">
+            <div class="service-card bg-white/[0.03] rounded-xl p-7 h-full">
+              <div class="flex gap-1 mb-4">
+                <span class="text-yellow-400">★★★★★</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">"ECLIPSE completely changed my upload workflow. My clips went from 2k views to 800k in two months. These guys understand the algorithm."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-cyan/20 flex items-center justify-center text-xs font-bold text-cyan">N</div>
+                <div>
+                  <div class="text-white text-sm font-semibold">NightOwlClips</div>
+                  <div class="text-slate-500 text-xs">YouTube · 142K subscribers</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-full md:min-w-[33.333%] px-3">
+            <div class="service-card bg-white/[0.03] rounded-xl p-7 h-full">
+              <div class="flex gap-1 mb-4">
+                <span class="text-yellow-400">★★★★★</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">"The Clipper Squad is unreal. I upload my raw 8-hour stream and they send me back 10 polished Shorts within 24 hours. My TikTok grew 40K followers in 6 weeks."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-orange/20 flex items-center justify-center text-xs font-bold text-orange">V</div>
+                <div>
+                  <div class="text-white text-sm font-semibold">VaultFPS</div>
+                  <div class="text-slate-500 text-xs">Twitch · 28K followers</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-full md:min-w-[33.333%] px-3">
+            <div class="service-card bg-white/[0.03] rounded-xl p-7 h-full">
+              <div class="flex gap-1 mb-4">
+                <span class="text-yellow-400">★★★★★</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">"Thumbnails went from 3% CTR to 9.2%. That alone doubled my monthly revenue. ECLIPSE pays for itself ten times over."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-cyan/20 flex items-center justify-center text-xs font-bold text-cyan">Z</div>
+                <div>
+                  <div class="text-white text-sm font-semibold">ZenithGG</div>
+                  <div class="text-slate-500 text-xs">YouTube · 89K subscribers</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-full md:min-w-[33.333%] px-3">
+            <div class="service-card bg-white/[0.03] rounded-xl p-7 h-full">
+              <div class="flex gap-1 mb-4">
+                <span class="text-yellow-400">★★★★★</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">"Fastest turnaround I've ever seen. Submitted a brief on Monday morning, had a fully edited video back Tuesday night. Professional quality, every time."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-orange/20 flex items-center justify-center text-xs font-bold text-orange">P</div>
+                <div>
+                  <div class="text-white text-sm font-semibold">PixelRiftTV</div>
+                  <div class="text-slate-500 text-xs">TikTok · 210K followers</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel controls -->
+        <div class="flex justify-center gap-3 mt-8">
+          <button id="prev-btn" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:border-cyan/50 hover:text-cyan transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div id="carousel-dots" class="flex items-center gap-2"></div>
+          <button id="next-btn" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:border-cyan/50 hover:text-cyan transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 07 — FAQ
+  ═══════════════════════════════════════════ -->
+  <section id="faq" class="relative z-10 py-24 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-cyan text-sm font-mono font-semibold tracking-widest uppercase mb-3">// FAQ</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">Common Questions</h2>
+      </div>
+
+      <div class="space-y-3 fade-in" id="faq-container">
+        <!-- FAQ items -->
+        <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[0.02]">
+          <button class="faq-trigger w-full flex items-center justify-between px-6 py-5 text-left">
+            <span class="font-semibold text-white">How much does it cost?</span>
+            <svg class="faq-chevron shrink-0 ml-4" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="#06b6d4" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="text-slate-400 text-sm leading-relaxed pb-5">Pricing is project-based and depends on your content volume, format, and needs. We don't publish rates publicly because every creator's workflow is different. Reach out through the contact form or Discord and we'll put together a custom quote for you.</p>
+          </div>
+        </div>
+
+        <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[0.02]">
+          <button class="faq-trigger w-full flex items-center justify-between px-6 py-5 text-left">
+            <span class="font-semibold text-white">What's the typical turnaround time?</span>
+            <svg class="faq-chevron shrink-0 ml-4" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="#06b6d4" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="text-slate-400 text-sm leading-relaxed pb-5">Our standard turnaround is 48 hours from the time your brief and raw footage are submitted. Rush delivery is available on request. Clipper Squad output (Shorts/Reels/TikToks) typically comes back even faster.</p>
+          </div>
+        </div>
+
+        <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[0.02]">
+          <button class="faq-trigger w-full flex items-center justify-between px-6 py-5 text-left">
+            <span class="font-semibold text-white">How does the Clipper Squad work exactly?</span>
+            <svg class="faq-chevron shrink-0 ml-4" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="#06b6d4" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="text-slate-400 text-sm leading-relaxed pb-5">You share your VOD or raw stream recording. Our dedicated clippers watch it, identify high-value moments (funny, hype, informative), cut them into vertical short-form content, add captions, sound effects, and formatting — then deliver ready-to-post files. All you do is upload.</p>
+          </div>
+        </div>
+
+        <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[0.02]">
+          <button class="faq-trigger w-full flex items-center justify-between px-6 py-5 text-left">
+            <span class="font-semibold text-white">Do you work with small channels?</span>
+            <svg class="faq-chevron shrink-0 ml-4" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="#06b6d4" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="text-slate-400 text-sm leading-relaxed pb-5">Absolutely. We work with creators at all stages, from emerging channels with under 1K subscribers to established streamers with hundreds of thousands. We care about your growth trajectory, not your current subscriber count.</p>
+          </div>
+        </div>
+
+        <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[0.02]">
+          <button class="faq-trigger w-full flex items-center justify-between px-6 py-5 text-left">
+            <span class="font-semibold text-white">How do revisions work?</span>
+            <svg class="faq-chevron shrink-0 ml-4" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="#06b6d4" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content px-6">
+            <p class="text-slate-400 text-sm leading-relaxed pb-5">Every project includes revision rounds through a shared workspace. You leave timestamped notes, we implement the changes. We don't consider a project done until you're happy with the result.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 08 — CONTACT / LEAD GEN
+  ═══════════════════════════════════════════ -->
+  <section id="contact" class="relative z-10 py-24 px-6 bg-white/[0.01]">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="hero-glow w-[500px] h-[500px] bottom-0 left-1/2 -translate-x-1/2" style="background:radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto relative">
+      <div class="text-center mb-12 fade-in">
+        <p class="text-cyan text-sm font-mono font-semibold tracking-widest uppercase mb-3">// Get Started</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Ready to Level Up<br/>Your Content?</h2>
+        <p class="text-slate-400">Fill out the form below and we'll get back to you within 24 hours.</p>
+      </div>
+
+      <form id="contact-form" class="space-y-5 fade-in" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Name *</label>
+            <input type="text" name="name" class="form-input" placeholder="Your name" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Email *</label>
+            <input type="email" name="email" class="form-input" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Channel / Social Link *</label>
+          <input type="url" name="channel" class="form-input" placeholder="https://youtube.com/@yourchannel" required />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Service Needed *</label>
+          <select name="service" class="form-input" required>
+            <option value="" disabled selected>Select a service…</option>
+            <option value="Thumbnail">Thumbnail</option>
+            <option value="Single Video Edit">Single Video Edit</option>
+            <option value="Clipping Partnership">Clipping Partnership</option>
+            <option value="Partnership">Partnership</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Project Description *</label>
+          <textarea name="description" class="form-input" rows="4" placeholder="Tell us about your content, goals, upload frequency, and anything else we should know…" required></textarea>
+        </div>
+
+        <!-- Status message -->
+        <div id="form-status" class="hidden text-sm rounded-lg px-4 py-3 font-medium"></div>
+
+        <button type="submit" id="submit-btn" class="btn-cyan w-full text-center text-base py-4">
+          Send My Brief →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="relative z-10 border-t border-white/5 py-10 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="font-black text-white font-mono tracking-widest text-lg mb-1">ECLIPSE</div>
+        <div class="text-slate-500 text-xs">© 2025 Eclipse Editing. All rights reserved.</div>
+      </div>
+
+      <!-- Discord CTA -->
+      <a href="https://discord.gg/QjE5KuqA" target="_blank" rel="noopener noreferrer"
+         class="flex items-center gap-3 bg-[#5865F2]/10 border border-[#5865F2]/30 hover:border-[#5865F2]/60 hover:bg-[#5865F2]/15 transition-all rounded-xl px-5 py-3 text-sm font-semibold text-white group">
+        <!-- Discord logo icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 127.14 96.36" fill="#5865F2">
+          <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+        </svg>
+        <span>Prefer to chat first? <span class="text-[#5865F2] group-hover:underline">Join our Discord</span></span>
+      </a>
+
+      <div class="flex gap-6 text-xs text-slate-500">
+        <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    // ── Mobile menu ──────────────────────────────
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ── Fade-in on scroll ─────────────────────────
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── FAQ accordion ─────────────────────────────
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const chevron = item.querySelector('.faq-chevron');
+        const isOpen = content.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.faq-chevron').forEach(c => c.classList.remove('open'));
+
+        if (!isOpen) {
+          content.classList.add('open');
+          chevron.classList.add('open');
+        }
+      });
+    });
+
+    // ── Testimonial carousel ──────────────────────
+    const carousel = document.getElementById('carousel');
+    const dotsContainer = document.getElementById('carousel-dots');
+    const slides = carousel.querySelectorAll('[class*="min-w-full"]');
+    const isMobile = () => window.innerWidth < 768;
+    const visibleCount = () => isMobile() ? 1 : 3;
+    let current = 0;
+    let totalSlides = slides.length;
+
+    // Build dots
+    const updateDots = () => {
+      dotsContainer.innerHTML = '';
+      const pages = isMobile() ? totalSlides : Math.ceil(totalSlides / 3);
+      for (let i = 0; i < pages; i++) {
+        const dot = document.createElement('button');
+        dot.className = `w-2 h-2 rounded-full transition-colors ${i === current ? 'bg-cyan' : 'bg-white/20'}`;
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      }
+    };
+
+    const goTo = (idx) => {
+      const pages = isMobile() ? totalSlides : Math.ceil(totalSlides / 3);
+      current = (idx + pages) % pages;
+      const offset = isMobile() ? current * 100 : current * (100 / 3) * 3;
+      carousel.style.transform = `translateX(-${current * (isMobile() ? 100 : 33.333)}%)`;
+      updateDots();
+    };
+
+    document.getElementById('prev-btn').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('next-btn').addEventListener('click', () => goTo(current + 1));
+
+    // Auto-rotate every 5s
+    let autoplay = setInterval(() => goTo(current + 1), 5000);
+    carousel.addEventListener('mouseenter', () => clearInterval(autoplay));
+    carousel.addEventListener('mouseleave', () => { autoplay = setInterval(() => goTo(current + 1), 5000); });
+
+    updateDots();
+    window.addEventListener('resize', () => { goTo(0); });
+
+    // ── Contact form → Discord webhook ────────────
+    const WEBHOOK = 'https://discord.com/api/webhooks/1482851713663631440/XmO2vUJpLNmMCgql774YVDZSyoza2VRMFNN4-SmGwo9lYEIMnRCGHf0uzLnDMGCCMaDX';
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const data = Object.fromEntries(new FormData(form));
+      if (!data.name || !data.email || !data.channel || !data.service || !data.description) {
+        showStatus('error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      const payload = {
+        embeds: [{
+          title: '📬 New Project Brief — ECLIPSE',
+          color: 0x06b6d4,
+          fields: [
+            { name: '👤 Name', value: data.name, inline: true },
+            { name: '📧 Email', value: data.email, inline: true },
+            { name: '🎯 Service', value: data.service, inline: true },
+            { name: '🔗 Channel', value: data.channel, inline: false },
+            { name: '📝 Description', value: data.description, inline: false },
+          ],
+          footer: { text: 'Submitted via eclipseediting.com' },
+          timestamp: new Date().toISOString(),
+        }],
+      };
+
+      try {
+        const res = await fetch(WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.ok || res.status === 204) {
+          form.reset();
+          showStatus('success');
+        } else {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch (err) {
+        showStatus('error');
+        console.error(err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send My Brief →';
+      }
+    });
+
+    function showStatus(type) {
+      if (type === 'success') {
+        statusEl.innerHTML = `
+          <div class="text-center py-4">
+            <div class="text-green-400 font-semibold text-lg mb-2">✓ Brief received!</div>
+            <p class="text-slate-300 mb-4">Join our Discord to continue the process, get more details, and connect with your team.</p>
+            <a href="https://discord.gg/QjE5KuqA" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 127.14 96.36" fill="currentColor">
+                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+              </svg>
+              Join the Discord →
+            </a>
+          </div>`;
+        statusEl.className = 'text-sm rounded-xl px-6 py-5 bg-green-500/10 border border-green-500/30';
+      } else {
+        statusEl.textContent = 'Something went wrong. Please try again or reach out on Discord.';
+        statusEl.className = 'text-sm rounded-lg px-4 py-3 font-medium bg-red-500/10 border border-red-500/30 text-red-400';
+      }
+      statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+</html>
